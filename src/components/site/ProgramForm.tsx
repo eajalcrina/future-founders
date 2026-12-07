@@ -137,7 +137,7 @@ export default function ProgramForm({
         <textarea id={`${id}-m`} className="field" rows={3} value={msg} onChange={(e) => setMsg(e.target.value)} placeholder={t.mensajePh} />
       </div>
       <button type="submit" className="btn w-full" disabled={state === "sending"}>
-        {state === "sending" ? c.enviando : p.cta === "fechas" ? t.verFechas : t.enviar}
+        {state === "sending" ? c.enviando : t.enviar}
       </button>
       <div aria-live="polite">
         {state === "invalid" && <Aviso>{t.invalido}</Aviso>}

@@ -34,7 +34,7 @@ export function metadataPlantilla(id: string, locale: Locale): Metadata {
   return metaPagina("workbook", locale, {
     id,
     title: f(p.kind === "cierre" ? t.plantillaTituloCierre : t.plantillaTitulo, { code: p.code, titulo: p.title }),
-    description: `${p.purpose ?? p.intro ?? ""} ${p.where}.${p.calc ? t.conCalculadora : ""}`.replace(/<\/?em>/g, "").trim(),
+    description: `${p.purpose ?? p.intro ?? ""} ${p.where}${/[?!.]$/.test(p.where) ? "" : "."}${p.calc ? t.conCalculadora : ""}`.replace(/<\/?em>/g, "").trim(),
   });
 }
 

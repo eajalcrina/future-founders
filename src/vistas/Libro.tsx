@@ -153,7 +153,7 @@ function Method({ t, locale }: P) {
                   {r.lv && <div className="text-recuadro text-ink2 mt-1">{r.n2}</div>}
                   {r.lv && (
                     <div className="mt-3">
-                      <Lvl on={r.lv} label={f(m.trabaja, { niveles: r.lv.join(", ") })} />
+                      <Lvl on={r.lv} label={levelLabel(r.lv, t.libro)} />
                     </div>
                   )}
                 </>

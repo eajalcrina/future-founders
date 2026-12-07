@@ -214,7 +214,12 @@ export default function Ladder({ t, sitio: s, nivel }: { t: T; sitio: S; nivel: 
           </div>
         </div>
         <div id="panel-nivel" className="mt-9" role="region" aria-live="polite" aria-label={f(t.nivelNombre, { k: sel, nombre: s.levels[sel] })}>
-          <Panel key={sel} k={sel} t={t} s={s} nivel={nivel} />
+          {/* Los cuatro paneles van en el HTML del servidor (buscadores y asistentes leen todos los niveles); se ve el elegido. */}
+          {[0, 1, 2, 3].map((k) => (
+            <div key={k} hidden={sel !== k}>
+              <Panel k={k} t={t} s={s} nivel={nivel} />
+            </div>
+          ))}
         </div>
       </div>
 

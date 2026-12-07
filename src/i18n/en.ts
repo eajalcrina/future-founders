@@ -12,7 +12,7 @@ const RESPONSABLE = "Future Founders, a brand of Soluciones Regenerativas LLC (U
 const VIGENTE = "In force since November 16, 2026";
 const TRADUCCION = "This is a translation. The Spanish version prevails.";
 const DESC =
-  "Future Founders helps managers, directors and VPs in Latin America split their work into part-time roles, one at a time, until their own income covers their cost of living.";
+  "Future Founders helps managers, directors and VPs in Latin America turn their experience into their own income, level by level, until it covers their cost of living.";
 /** Titular del dueño, traducido fiel. Propuesta a confirmar (PENDIENTES-WEB.md). */
 /** Espacio duro en «Or for»: a 390, «OR» no queda suelto al final de la línea de «company.». */
 const HERO_TITLE = "Your experience can work for more than one company. Or\u00a0for your own.";
@@ -58,7 +58,7 @@ export const en: Dict = {
   /* ------------------------------------------------------------ metadatos del sitio */
   meta: {
     descripcion: DESC,
-    tituloDefecto: "Future Founders | Your experience can work for more than one company",
+    tituloDefecto: "Your experience can work for more than one company | Future Founders",
     ogLocale: "en_US",
     areaServed: "Latin America",
   },
@@ -149,7 +149,7 @@ export const en: Dict = {
     doNow: [
       {
         head: "Measure what you already have before you offer anything",
-        body: "Calculate your runway and what your contract allows. These are templates K.1 and K.2 of the kit, about 50 minutes in total.",
+        body: "Calculate your runway, the months you can live without a salary, and what your contract allows. These are templates K.1 and K.2 of the kit, about 50 minutes in total.",
       },
       {
         head: "Add a second role without letting one client weigh too much",
@@ -263,7 +263,7 @@ export const en: Dict = {
       [
         { tag: "Free", name: "“Exit plan” kit and Level check", desc: "Five templates to find out how many months you can last without a salary, and a questionnaire that tells you which level you're at.", meta: "About 2 hours", cta: "Download the kit", href: "/kit" },
         { tag: "Book", name: "Doble Agente", desc: "21 chapters in five parts, with one workbook template per chapter.", meta: "Ebook, paperback and PDF, in Spanish", cta: "See the book", href: "/libro" },
-        { tag: "Workshop", name: "Your first part-time role", desc: "You write your offer on one page and price it, alongside executives at the same point.", meta: "2 live sessions of 3 hours", cta: "See dates", href: "/programas#taller" },
+        { tag: "Workshop", name: "Your first part-time role", desc: "You write your offer on one page and price it, alongside executives at the same point.", meta: "2 live sessions of 3 hours", cta: "Apply", href: "/programas#taller" },
         { tag: "Program", name: "First Mandate", desc: "A live cohort to reach your first invoice, with an offer, a price, a model contract, 30 target accounts and 10 conversations.", meta: "8 weeks, 12 to 20 people", cta: "See the next cohort", href: "/programas#primer-mandato" },
       ],
       [{ tag: "Mastermind", name: "Portfolio", desc: "Peer groups that review opportunities, prices and referrals every two weeks.", meta: "Groups of 8 to 10, for 6 to 12 months", cta: "Apply", href: "/programas#mastermind" }],
@@ -300,7 +300,7 @@ export const en: Dict = {
       { id: "k1", code: "K.1", title: "Your runway today", purpose: "Know how many months you can last without a salary.", time: "20 min", icon: "reloj", done: "You have your runway to one decimal place." },
       { id: "k2", code: "K.2", title: "What your contract says", purpose: "Know what you can do outside your job.", time: "30 min", icon: "documento", done: "Every row has an answer or a question for your lawyer." },
       { id: "k3", code: "K.3", title: "Your exit in numbers", purpose: "Estimate your severance before you negotiate or sign.", time: "20 min", icon: "salida", done: "You know what you would be owed and how it differs from what you're offered." },
-      { id: "k4", code: "K.4", title: "Your first 30 days", purpose: "Have each week decided in case you leave.", time: "30 min", icon: "calendario", done: "Every week has at least one decision of yours in writing." },
+      { id: "k4", code: "K.4", title: "Your first 30 days", purpose: "Decide what you'll do each week if you leave.", time: "30 min", icon: "calendario", done: "Every week has at least one decision of yours in writing." },
       { id: "k5", code: "K.5", title: "Your first 20 calls", purpose: "Know who you'll call and what you'll say.", time: "20 min", icon: "meta", done: "You have 20 names and the date of your first call." },
     ],
     checkoutWa: "Hi, I'd like to buy Doble Agente as a PDF. How do I pay?",
@@ -338,15 +338,15 @@ export const en: Dict = {
   },
   descarga: {
     kit: {
-      h: "Download the kit",
-      intro: "A fillable PDF with Carmen's and Javier's examples and each country's rule.",
+      h: "“Exit plan” kit",
+      intro: "A fillable PDF with two worked examples and each country's rule.",
       button: "Download the kit",
-      next: "Start with K.1: it takes 20 minutes and gives you the number the whole method starts from.",
+      next: "Start with K.1, which takes 20 minutes.",
       wa: "the “Exit plan” kit",
       enEspanol: "The kit and the email are in Spanish.",
     },
     workbook: {
-      h: "Download the workbook",
+      h: "Doble Agente workbook",
       intro: "The book's 31 templates in one PDF. Fill it in on a tablet, a computer or on paper.",
       button: "Download the workbook",
       next: "Open “Your level on the ladder” first, at the start of the workbook, and write down your level with the date.",
@@ -459,15 +459,15 @@ export const en: Dict = {
   /* ------------------------------------------------------------ páginas */
   inicio: {
     meta: {
-      titulo: "Future Founders | Your experience can work for more than one company",
+      titulo: "Your experience can work for more than one company | Future Founders",
       descripcion:
-        "A level-by-level method for senior executives in Latin America: you split your work into part-time roles, one at a time, until your own income covers your cost of living.",
+        "A level-by-level method for senior executives in Latin America to turn their experience into their own income, one role at a time, until it covers their cost of living.",
     },
     listaLd: "Future Founders resources and programs by level",
     cuantas: ["one", "two", "three", "four", "five"],
     hero: {
-      label: ["For senior executives in Latin America", "A level-by-level method"],
-      lead: "Future Founders helps managers, directors and VPs split their work into part-time roles, one at a time, until their own income covers their cost of living.",
+      label: ["For senior executives in Latin America", "The Doble Agente method"],
+      lead: "Future Founders helps you turn your experience into your own income, level by level, until it covers your cost of living.",
       lead2: "You do it in the open, while you keep your job, without betting your stability on a single leap.",
       kitCorto: "Download the free kit",
       kitLargo: "Download the “Exit plan” kit",
@@ -494,7 +494,7 @@ export const en: Dict = {
     libro: {
       portadaAlt: "Cover of Doble Agente, book and workbook, 2nd edition",
       label: ["The book", "Eddie Ajalcriña and Lorenzo Ortiz"],
-      title: "Doble Agente takes you from your first part-time role to independence",
+      title: "Doble Agente takes you from one salary to several incomes",
       lead: "21 chapters in five parts, with one workbook template per chapter. The book is in Spanish.",
       metodo: "See the method in 21 ideas",
     },
@@ -518,7 +518,7 @@ export const en: Dict = {
     meta: {
       titulo: "Doble Agente, the book",
       descripcion:
-        "Doble Agente, by Eddie Ajalcriña and Lorenzo Ortiz: the method in 21 ideas, with a workbook to go from your first part-time role to independence without leaving your job overnight.",
+        "Doble Agente, by Eddie Ajalcriña and Lorenzo Ortiz: the method in 21 ideas, with a workbook to go from one salary to several incomes without leaving your job overnight.",
     },
     ld: {
       /** Es el subtítulo real del libro, que está en español: se queda en español. */
@@ -559,7 +559,7 @@ export const en: Dict = {
       title: "Doble Agente",
       sub: "The method for salaried executives",
       autores: "Eddie Ajalcriña and Lorenzo Ortiz",
-      lead: "For two decades you built your career at large companies. This book helps you turn that experience into your own income, step by step and without hiding it from your employer.",
+      lead: "For two decades you built your career at large companies. This book helps you turn that experience into your own income, level by level and without hiding it from your employer.",
       formatos: ["Ebook", "Paperback", "PDF", "Free workbook"],
       enEspanol: "The book and the workbook are in Spanish.",
     },
@@ -568,7 +568,7 @@ export const en: Dict = {
       title: "A plan to get paid for what you already know how to do",
       p: [
         "If you run a department, you know how to solve problems that cost other companies hundreds of thousands of dollars. What's usually missing is a plan to get paid for that outside your job, and for the day a restructuring changes what you had planned.",
-        "Four executives from Lima, Bogotá, Mexico City and Santiago work through the method with numbers you can check. Each chapter ends with a workbook template and three actions for the week.",
+        "Four archetypes from Lima, Bogotá, Mexico City and Santiago work through the method with numbers you can check.",
       ],
       aprender: "In these pages you'll learn to",
       lectura:
@@ -585,7 +585,7 @@ export const en: Dict = {
     muestra: {
       label: ["Sample", "Inside pages"],
       title: "Each chapter opens with a case and closes with its template",
-      sub: "In between, a named framework explains the idea with numbers.",
+      sub: "In between, a framework explains the idea with numbers.",
     },
     workbook: {
       label: ["Workbook", "Free"],
@@ -598,11 +598,11 @@ export const en: Dict = {
       label: ["Formats", "Where to buy"],
       title: "Ebook and paperback on Amazon, PDF with Mercado Pago",
       subPago:
-        "The PDF edition is paid with Mercado Pago: credit card, debit card or account balance. After payment we send the PDF to the email you registered with Mercado Pago, within 6 hours.",
+        "You pay for the PDF edition with Mercado Pago: credit card, debit card or account balance. After payment we send the PDF to the email you registered with Mercado Pago, within 6 hours.",
       subWa:
-        "The PDF edition will be paid with Mercado Pago: credit card, debit card or account balance. While we set up online payment, you can order the PDF on WhatsApp.",
+        "You'll be able to pay for the PDF edition with Mercado Pago: credit card, debit card or account balance. While we set up online payment, you can order the PDF on WhatsApp.",
       ebookN: "Ebook and paperback",
-      ebookD: "The ebook reads on Kindle, a tablet or a computer. The paperback is an executive pocket edition, 150 × 220 mm, printed by Amazon.",
+      ebookD: "You can read the ebook on Kindle, a tablet or a computer. The paperback is an executive pocket edition, 150 × 220 mm, printed by Amazon.",
       pdfN: "PDF edition",
       pdfDPago: "To read on a tablet or a computer. You get it by email within 6 hours of payment.",
       pdfD: "To read on a tablet or a computer.",
@@ -660,7 +660,7 @@ export const en: Dict = {
     },
     cierre: {
       title: "Fill it in this week",
-      text: "K.1 takes 20 minutes and gives you the number the whole method starts from.",
+      text: "K.1 takes 20 minutes and gives you your runway to one decimal place.",
       button: "Get the kit",
     },
   },
@@ -729,7 +729,7 @@ export const en: Dict = {
         },
         nivel0: {
           capitulo: "Chapter 1",
-          body: "Calculate your runway and what your contract allows. These are the first two templates in the kit, about 50 minutes in total.",
+          body: "Calculate your runway, the months you can live without a salary, and what your contract allows. These are the first two templates in the kit, about 50 minutes in total.",
           boton: "Download the kit",
         },
         nivel1: {
@@ -783,8 +783,8 @@ export const en: Dict = {
       label: ["Programs", "By level"],
       title: "Support at every level",
       lead: "Five programs, from a two-session workshop to a 90-day sprint.",
-      diag: "Don't know your level? Take the Level check",
-      kit: "Level 0: start with the free kit",
+      diag: "Take the Level check",
+      kit: "Level 0, start with the free kit",
     },
     aria: "Programs",
     formato: "Format",
@@ -808,7 +808,7 @@ export const en: Dict = {
         desc: "You write your offer on one page and price it, alongside executives at the same point.",
         format: "2 live sessions of 3 hours",
         forWho: "You've already measured your runway and what your contract allows, and you want to define what you offer and at what price.",
-        cta: "See dates",
+        cta: "Apply",
       },
       "primer-mandato": {
         levelLabel: "Level 0, preparing for 1",
@@ -885,7 +885,7 @@ export const en: Dict = {
       kit: "“Exit plan” kit",
       kitSub: "Comes before Part 01 of the book",
       parte: "Part {n}, {nombre}",
-      verParte: "See the part",
+      verParte: "See Part",
       anexos: "Appendices and closing",
     },
     parte: {
@@ -1136,7 +1136,7 @@ export const en: Dict = {
         {
           h: "Purchases",
           p: [
-            "The ebook and the paperback are bought on Amazon, under Amazon's terms. The PDF edition is paid with Mercado Pago, under Mercado Pago's terms.",
+            "You buy the ebook and the paperback on Amazon, under Amazon's terms. You pay for the PDF edition with Mercado Pago, under Mercado Pago's terms.",
             `After payment with Mercado Pago we send the PDF to the email you registered with the payment, within 6 hours. If it doesn't arrive in that time or the file won't open, write to us at ${EMAIL} and we'll send it again. If we can't deliver it, we refund the full payment. Because it's a digital product, once the PDF has been delivered there's only a refund if the file has a defect we can't fix.`,
           ],
         },

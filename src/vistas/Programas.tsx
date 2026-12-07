@@ -32,7 +32,6 @@ export default function Programas({ locale }: { locale: Locale }) {
       <section aria-labelledby="prog-h">
         <div className="wrap pt-10 pb-12 lg:pt-20 lg:pb-[88px]">
           <HeroHead id="prog-h" label={pg.hero.label} title={pg.hero.title} className="max-w-[1100px]" />
-          <p className="lead mt-5 lg:mt-8 max-w-[760px]">{pg.hero.lead}</p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-8 mt-7 lg:mt-9">
             <LinkArrow href={lh(locale, "/diagnostico")} className="text-cuerpo">
               {pg.hero.diag}
@@ -120,7 +119,6 @@ export default function Programas({ locale }: { locale: Locale }) {
               id="postular-t"
               label={pg.postular.label}
               title={pg.postular.title}
-              sub={pg.postular.sub}
             />
             <p className="text-cuerpo mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-2">
               <span>{pg.postular.conversar}</span>

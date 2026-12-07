@@ -5,7 +5,7 @@ import { DESCARGAS, kitFallback } from "@/lib/descargas";
 import RunwayCalc from "@/components/site/RunwayCalc";
 import FinalCta from "@/components/site/FinalCta";
 import Parallax from "@/components/site/Parallax";
-import { Hero as HeroHead, Icon, Mono, SecHead } from "@/components/site/ui";
+import { Hero as HeroHead, Icon, LinkArrow, Mono, SecHead } from "@/components/site/ui";
 import { canonFormulario, dict } from "@/i18n/dict";
 import { metaPagina } from "@/i18n/metadatos";
 import { lh, type Locale } from "@/i18n/rutas";
@@ -32,6 +32,10 @@ export default function Kit({ locale }: { locale: Locale }) {
                 </div>
               ))}
             </dl>
+            {/* el titular promete un cálculo: este enlace lleva a la calculadora, que está más abajo */}
+            <LinkArrow href="#calculadora" className="text-cuerpo mt-7 lg:mt-9">
+              {t.runway.misNumeros}
+            </LinkArrow>
           </div>
           <div id="formulario">
             <DownloadForm locale={locale} t={t.descarga} c={t.comun} situaciones={t.sitio.situaciones} canon={canonFormulario} producto="kit" file={DESCARGAS.kit} fallback={kitFallback(t.descarga)} />

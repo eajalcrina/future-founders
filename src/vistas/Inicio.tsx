@@ -120,6 +120,9 @@ function Method({ t, locale }: P) {
   );
 }
 
+/** Programa de /programas cuyo rótulo de etapa nombra cada fila de la tabla de Programas. */
+const ETAPA = ["taller", "mastermind", "sesiones", "coconstruccion"] as const;
+
 function ArchCard({ a, t, locale }: P & { a: Dict["sitio"]["arch"][number] }) {
   const q = t.inicio.quien;
   return (
@@ -245,7 +248,8 @@ function Products({ t, locale }: P) {
               >
                 <div>
                   <Mono tone={k === 3 ? "claro" : "gris"} as="span">
-                    {f(t.comun.nivel, { k })}
+                    {/* la etapa que trabaja cada fila («Nivel 1, camino al 2»), como en /programas: los programas de la fila preparan el nivel siguiente */}
+                    {ETAPA[k] ? t.programas.lista[ETAPA[k]].levelLabel : f(t.comun.nivel, { k })}
                   </Mono>
                   <div className="wh2 text-figura mt-1">{t.sitio.levels[k]}</div>
                 </div>

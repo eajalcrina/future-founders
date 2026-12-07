@@ -5,13 +5,29 @@ import { LOCALES, alternos, ruta, type Pagina } from "@/i18n/rutas";
 
 // Las dos versiones de cada página, cada una con sus alternates (es, en y x-default al español),
 // sacados del mapa único de rutas (src/i18n/rutas.ts). Guía de Next 16: sitemap, «Generate a localized Sitemap».
+/**
+ * Fecha del último cambio de contenido de cada página (no la de compilación: con esa, todas parecían nuevas en
+ * cada despliegue). Se actualiza a mano al editar el contenido de la página.
+ */
+const FECHAS: Record<Pagina | "plantillas", string> = {
+  inicio: "2026-12-07",
+  libro: "2026-12-07",
+  kit: "2026-12-07",
+  diagnostico: "2026-12-07",
+  programas: "2026-12-07",
+  workbook: "2026-12-07",
+  plantillas: "2026-11-24",
+  actualizaciones: "2026-10-30",
+  privacidad: "2026-11-16",
+  terminos: "2026-11-16",
+};
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   const abs = (p: string) => `${SITE_URL}${p === "/" ? "" : p}`;
   const entrada = (pagina: Pagina, priority: number, changeFrequency: "monthly" | "yearly", id?: string) =>
     LOCALES.map((locale) => ({
       url: abs(ruta(pagina, locale, id)),
-      lastModified: now,
+      lastModified: FECHAS[id ? "plantillas" : pagina],
       changeFrequency,
       priority,
       alternates: { languages: Object.fromEntries(Object.entries(alternos(pagina, id)).map(([k, v]) => [k, abs(v)])) },

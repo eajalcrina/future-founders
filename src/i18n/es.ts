@@ -10,7 +10,7 @@ import type { ProgramaId } from "../content/programas";
 const RESPONSABLE = "Future Founders, una marca de Soluciones Regenerativas LLC (Estados Unidos)";
 const VIGENTE = "Vigente desde el 16 de noviembre de 2026";
 const DESC =
-  "Future Founders acompaña a gerentes, directores y VP de Latinoamérica a fraccionar su trabajo en roles parciales, uno a uno, hasta que sus ingresos propios cubren su costo de vida.";
+  "Future Founders acompaña a gerentes, directores y VP de Latinoamérica a convertir su experiencia en ingresos propios, nivel por nivel, hasta que cubren su costo de vida.";
 const HERO_TITLE = "Tu experiencia puede trabajar para más de una empresa. O para la tuya.";
 const LEGAL = "Nada en este sitio es asesoría legal, tributaria ni financiera, ni una promesa de ingresos.";
 
@@ -56,7 +56,7 @@ export const es = {
   /* ------------------------------------------------------------ metadatos del sitio */
   meta: {
     descripcion: DESC,
-    tituloDefecto: "Future Founders | Tu experiencia puede trabajar para más de una empresa",
+    tituloDefecto: "Tu experiencia puede trabajar para más de una empresa | Future Founders",
     ogLocale: "es_PE",
     areaServed: "Latinoamérica",
   },
@@ -74,7 +74,7 @@ export const es = {
     principalAria: "Principal",
     menuAria: "Menú",
     diagnostico: "Diagnóstico de nivel",
-    descargaKit: "Descarga el kit",
+    descargaKit: "Descargar el kit",
     kitGratis: "Kit gratis",
     abrirMenu: "Abrir menú",
     cerrarMenu: "Cerrar menú",
@@ -149,7 +149,7 @@ export const es = {
     doNow: [
       {
         head: "Mide lo que ya tienes antes de ofrecer nada",
-        body: "Calcula tu runway y lo que te permite tu contrato. Son las plantillas K.1 y K.2 del kit, unos 50 minutos en total.",
+        body: "Calcula tu runway, los meses que vives sin sueldo, y lo que te permite tu contrato. Son las plantillas K.1 y K.2 del kit, unos 50 minutos en total.",
       },
       {
         head: "Suma un segundo rol sin que un cliente pese demasiado",
@@ -264,7 +264,7 @@ export const es = {
       [
         { tag: "Gratis", name: "Kit «Plan de salida» y Diagnóstico de nivel", desc: "Cinco plantillas para saber cuántos meses aguantas sin sueldo y un cuestionario que te dice en qué nivel estás.", meta: "Unas 2 horas", cta: "Descargar el kit", href: "/kit" },
         { tag: "Libro", name: "Doble Agente", desc: "21 capítulos en cinco partes, con una plantilla del workbook por capítulo.", meta: "Ebook, impreso y PDF", cta: "Ver el libro", href: "/libro" },
-        { tag: "Taller", name: "Tu primer rol parcial", desc: "Escribes tu oferta en una página y le pones precio, junto a ejecutivos que están en el mismo punto.", meta: "2 sesiones de 3 horas en vivo", cta: "Ver fechas", href: "/programas#taller" },
+        { tag: "Taller", name: "Tu primer rol parcial", desc: "Escribes tu oferta en una página y le pones precio, junto a ejecutivos que están en el mismo punto.", meta: "2 sesiones de 3 horas en vivo", cta: "Postular", href: "/programas#taller" },
         { tag: "Programa", name: "Primer Mandato", desc: "Cohorte en vivo para llegar a tu primer comprobante, con oferta, precio, contrato modelo, 30 cuentas objetivo y 10 conversaciones.", meta: "8 semanas, de 12 a 20 personas", cta: "Ver la próxima cohorte", href: "/programas#primer-mandato" },
       ],
       [{ tag: "Mastermind", name: "Portafolio", desc: "Grupos de pares que revisan oportunidades, precios y referidos cada quince días.", meta: "Grupos de 8 a 10, de 6 a 12 meses", cta: "Postular", href: "/programas#mastermind" }],
@@ -331,7 +331,7 @@ export const es = {
     mpAria: "Comprar el PDF con Mercado Pago (se abre en otra pestaña)",
   },
   cierre: {
-    rotulo: ["Kit gratuito", "Plan de salida"],
+    rotulo: ["Kit gratis", "Plan de salida"],
     titulo: "Empieza por tu runway",
     texto: "La K.1, la primera plantilla del kit «Plan de salida», te dice en 20 minutos cuántos meses aguantas sin sueldo.",
     boton: "Recibir el kit",
@@ -345,15 +345,15 @@ export const es = {
   },
   descarga: {
     kit: {
-      h: "Descarga el kit",
-      intro: "Un PDF que puedes llenar, con los ejemplos de Carmen y Javier y la regla de cada país.",
+      h: "Kit «Plan de salida»",
+      intro: "Un PDF que puedes llenar, con dos ejemplos resueltos y la regla de cada país.",
       button: "Descargar el kit",
-      next: "Empieza por la K.1: son 20 minutos y te deja el dato del que parte todo el método.",
+      next: "Empieza por la K.1, que toma 20 minutos.",
       wa: "el kit «Plan de salida»",
       enEspanol: "",
     },
     workbook: {
-      h: "Descarga el workbook",
+      h: "Workbook de Doble Agente",
       intro: "Las 31 plantillas del libro en un PDF. Se llena en una tableta, en la computadora o en papel.",
       button: "Descargar el workbook",
       next: "Abre primero «Tu nivel en la escalera», al comienzo del workbook, y anota tu nivel con la fecha.",
@@ -469,20 +469,20 @@ export const es = {
   /* ------------------------------------------------------------ páginas */
   inicio: {
     meta: {
-      titulo: "Future Founders | Tu experiencia puede trabajar para más de una empresa",
+      titulo: "Tu experiencia puede trabajar para más de una empresa | Future Founders",
       descripcion:
-        "Método por niveles para ejecutivos senior de Latinoamérica: fraccionas tu trabajo en roles parciales, uno a uno, hasta que tus ingresos propios cubren tu costo de vida.",
+        "Método por niveles para que ejecutivos senior de Latinoamérica conviertan su experiencia en ingresos propios, rol por rol, hasta cubrir su costo de vida.",
     },
     listaLd: "Recursos y programas de Future Founders por nivel",
     cuantas: ["una", "dos", "tres", "cuatro", "cinco"],
     hero: {
-      label: ["Para ejecutivos senior en Latinoamérica", "Método por niveles"],
-      lead: "Future Founders acompaña a gerentes, directores y VP a fraccionar su trabajo en roles parciales, uno a uno, hasta que sus ingresos propios cubren su costo de vida.",
+      label: ["Para ejecutivos senior en Latinoamérica", "El método de Doble Agente"],
+      lead: "Future Founders te acompaña a convertir tu experiencia en ingresos propios, nivel por nivel, hasta que cubren tu costo de vida.",
       lead2: "Avanzas con tu cargo a la vista y sin apostar tu estabilidad a un solo salto.",
-      kitCorto: "Descarga el kit gratis",
-      kitLargo: "Descarga el kit «Plan de salida»",
+      kitCorto: "Descargar el kit gratis",
+      kitLargo: "Descargar el kit «Plan de salida»",
       libro: "Conoce el libro",
-      datos: ["Kit gratuito", "Cinco plantillas", "Unas 2 horas"],
+      datos: ["Kit gratis", "Cinco plantillas", "Unas 2 horas"],
       imgAlt: "Ilustración en duotono: una mano sobre una pieza de ajedrez, tu cargo y tu plan propio en el mismo tablero",
     },
     cifras: "Future Founders en cifras",
@@ -504,7 +504,7 @@ export const es = {
     libro: {
       portadaAlt: "Portada de Doble Agente, libro y workbook, 2.ª edición",
       label: ["El libro", "Eddie Ajalcriña y Lorenzo Ortiz"],
-      title: "Doble Agente te lleva de tu primer rol parcial a la independencia",
+      title: "Doble Agente te lleva de un sueldo a varios ingresos",
       lead: "Son 21 capítulos en cinco partes, con una plantilla del workbook por capítulo.",
       metodo: "Ver el método en 21 ideas",
     },
@@ -512,7 +512,7 @@ export const es = {
       label: ["Programas", "Ordenados por nivel"],
       title: "Cada nivel tiene su programa y empiezas gratis",
       ver: "Ver los programas y postular",
-      dudas: "Si dudas por dónde empezar,",
+      dudas: "¿Dudas por dónde empezar?",
     },
     nosotros: {
       label: ["Nosotros", "Autores del libro"],
@@ -528,7 +528,7 @@ export const es = {
     meta: {
       titulo: "Doble Agente, el libro",
       descripcion:
-        "Doble Agente, de Eddie Ajalcriña y Lorenzo Ortiz: el método en 21 ideas, con un workbook para pasar de tu primer rol parcial a la independencia sin dejar tu cargo de golpe.",
+        "Doble Agente, de Eddie Ajalcriña y Lorenzo Ortiz: el método en 21 ideas, con un workbook para pasar de un sueldo a varios ingresos sin dejar tu cargo de golpe.",
     },
     ld: {
       alternateName: "Doble Agente: el método para ejecutivos con salario",
@@ -568,7 +568,7 @@ export const es = {
       title: "Doble Agente",
       sub: "El método para ejecutivos con salario",
       autores: "Eddie Ajalcriña y Lorenzo Ortiz",
-      lead: "Durante dos décadas construiste tu carrera en empresas grandes. Este libro te ayuda a convertir esa experiencia en ingresos propios, paso a paso y sin ocultárselo a tu empleador.",
+      lead: "Durante dos décadas construiste tu carrera en empresas grandes. Este libro te ayuda a convertir esa experiencia en ingresos propios, nivel por nivel y sin ocultárselo a tu empleador.",
       formatos: ["Ebook", "Impreso", "PDF", "Workbook gratis"],
       enEspanol: "",
     },
@@ -577,7 +577,7 @@ export const es = {
       title: "Un plan para cobrar por lo que ya sabes hacer",
       p: [
         "Si diriges un área, sabes resolver problemas que a otras empresas les cuestan cientos de miles de dólares. Lo que suele faltar es un plan para cobrar por eso fuera de tu cargo, y para el día en que una reestructuración cambie lo que tenías previsto.",
-        "Cuatro ejecutivos de Lima, Bogotá, Ciudad de México y Santiago recorren el método con números que puedes revisar. Cada capítulo cierra con una plantilla del workbook y tres acciones para la semana.",
+        "Cuatro arquetipos de Lima, Bogotá, Ciudad de México y Santiago recorren el método con números que puedes revisar.",
       ],
       aprender: "En estas páginas vas a aprender a",
       lectura:
@@ -594,7 +594,7 @@ export const es = {
     muestra: {
       label: ["Muestra", "Páginas del interior"],
       title: "Cada capítulo abre con un caso y cierra con su plantilla",
-      sub: "En el medio va un marco con nombre que explica la idea con números.",
+      sub: "En el medio va un marco que explica la idea con números.",
     },
     workbook: {
       label: ["Workbook", "Gratis"],
@@ -636,7 +636,7 @@ export const es = {
         "Kit «Plan de salida» gratis: cinco plantillas, K.1 a K.5, para saber cuántos meses aguantas sin sueldo, qué permite tu contrato y qué haces en tus primeros 30 días si sales.",
     },
     hero: {
-      label: ["Kit gratuito", "Plan de salida"],
+      label: ["Kit gratis", "Plan de salida"],
       title: "Calcula cuántos meses aguantas sin sueldo",
       datos: [
         ["5", "plantillas, K.1 a K.5"],
@@ -668,7 +668,7 @@ export const es = {
     },
     cierre: {
       title: "Llénalo esta semana",
-      text: "La K.1 toma 20 minutos y te deja el dato del que parte todo el método.",
+      text: "La K.1 toma 20 minutos y te deja tu runway con un decimal.",
       button: "Recibir el kit",
     },
   },
@@ -739,8 +739,8 @@ export const es = {
         },
         nivel0: {
           capitulo: "Capítulo 1",
-          body: "Calcula tu runway y lo que te permite tu contrato. Son las dos primeras plantillas del kit, unos 50 minutos en total.",
-          boton: "Descarga el kit",
+          body: "Calcula tu runway, los meses que vives sin sueldo, y lo que te permite tu contrato. Son las dos primeras plantillas del kit, unos 50 minutos en total.",
+          boton: "Descargar el kit",
         },
         nivel1: {
           capitulo: "Capítulo 18",
@@ -793,8 +793,8 @@ export const es = {
       label: ["Programas", "Ordenados por nivel"],
       title: "Lo que te acompaña en cada nivel",
       lead: "Cinco programas, del taller de dos sesiones al sprint de 90 días.",
-      diag: "¿No sabes tu nivel? Haz el diagnóstico",
-      kit: "Nivel 0: empieza por el kit gratuito",
+      diag: "Hacer el Diagnóstico de nivel",
+      kit: "Nivel 0, empieza por el kit gratis",
     },
     aria: "Programas",
     formato: "Formato",
@@ -806,7 +806,7 @@ export const es = {
       label: ["Postulación", "Fechas y cupos"],
       title: "Te escribimos con las fechas de la próxima convocatoria",
       sub: "Las fechas, los cupos y las condiciones se publican con cada convocatoria.",
-      conversar: "Si prefieres conversar antes,",
+      conversar: "¿Prefieres conversar antes?",
       wa: "o escríbenos por WhatsApp",
       waMensaje: "Hola, quiero información sobre los programas de Future Founders.",
     },
@@ -819,7 +819,7 @@ export const es = {
         desc: "Escribes tu oferta en una página y le pones precio, junto a ejecutivos que están en el mismo punto.",
         format: "2 sesiones de 3 horas en vivo",
         forWho: "Ya mediste tu runway y lo que permite tu contrato, y quieres definir qué ofreces y a qué precio.",
-        cta: "Ver fechas",
+        cta: "Postular",
       },
       "primer-mandato": {
         levelLabel: "Nivel 0, preparando el 1",
@@ -882,7 +882,7 @@ export const es = {
       parteTitulo: "Workbook, Parte {n}: {nombre}",
       parteDescripcion: "Las plantillas del workbook de la Parte {n}, {nombre}, de Doble Agente.",
       plantillaTitulo: "Plantilla {code}: {titulo}",
-      plantillaTituloCierre: "Plantilla {code}: {titulo}",
+      plantillaTituloCierre: "Plantilla de cierre: {titulo}",
       conCalculadora: " Con calculadora en línea.",
     },
     /** Rótulo del tipo de plantilla (antes kindLabel en workbook-util.ts). */
@@ -928,7 +928,7 @@ export const es = {
       donde: "Dónde se llena",
       dondeKit: "En el kit «Plan de salida» o en el workbook. Los dos se descargan gratis.",
       dondeWb: "En el workbook, en una tableta, en la computadora o en papel.",
-      descargaKit: "Descarga el kit",
+      descargaKit: "Descargar el kit",
       descargaWb: "Descarga el workbook",
       calcK1: "Calculadora en línea de la K.1",
       otras: "Otras plantillas",

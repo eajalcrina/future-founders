@@ -75,7 +75,7 @@ export const WORKBOOK_EN: Record<string, PlantillaEn> = {
   "k4": {
     "title": "Your first 30 days",
     "time": "30 minutes",
-    "purpose": "Have each week decided in case you leave.",
+    "purpose": "Decide what you'll do each week if you leave.",
     "intro": "Fill it in even if you have a job. If you ever need it, you'll have made the decisions calmly. Write your own version of each week. The phrases in gray are the book's guide.",
     "trae": "Bring K.1 and K.3.",
     "where": "“Exit plan” kit, before Part 01",
