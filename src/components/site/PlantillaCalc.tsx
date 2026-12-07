@@ -333,7 +333,7 @@ export default function PlantillaCalc({ locale, t, detalle, id, code, calc, avis
           <div className="mt-5">
             <span className="wm text-ink2 block">{t.siguiente}</span>
             <LinkArrow href={lh(locale, `/workbook/${next.id}`)} className="text-recuadro mt-1 min-h-6">
-              {next.code} {next.title}
+              {`${next.code} ${next.title}`}
             </LinkArrow>
           </div>
         )}

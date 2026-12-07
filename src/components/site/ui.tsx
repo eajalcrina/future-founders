@@ -278,12 +278,31 @@ export function Btn({ href, children, kind = 1, className = "", external, solidP
   );
 }
 
+/**
+ * Texto subrayable + flecha, con la última palabra pegada a la flecha: en celular la flecha nunca cae sola
+ * en la línea siguiente.
+ */
+export function ConFlecha({ children }: { children: ReactNode }) {
+  if (typeof children !== "string") return (<><span className="lnk">{children}</span><Arrow /></>);
+  const i = children.trimEnd().lastIndexOf(" ");
+  const inicio = i < 0 ? "" : children.slice(0, i + 1);
+  const fin = i < 0 ? children : children.slice(i + 1);
+  return (
+    <>
+      {inicio && <span className="lnk">{inicio}</span>}
+      <span className="whitespace-nowrap">
+        <span className="lnk">{fin}</span>
+        <Arrow />
+      </span>
+    </>
+  );
+}
+
 /** Enlace de texto con la flecha de remisión, que avanza al pasar el cursor. */
 export function LinkArrow({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
   return (
     <Link href={href} className={`group flecha font-bold ${className}`}>
-      <span className="lnk">{children}</span>
-      <Arrow />
+      <ConFlecha>{children}</ConFlecha>
     </Link>
   );
 }

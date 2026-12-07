@@ -7,7 +7,7 @@ import CountUp from "@/components/site/CountUp";
 import ResenasDiferidas from "@/components/site/ResenasDiferidas";
 import FinalCta from "@/components/site/FinalCta";
 import BookButtons from "@/components/site/BookButtons";
-import { AgendaLink, Arrow, CropMarks, Hero as HeroHead, Jn, JsonLd, LinkArrow, Lvl, Mono, Nota, Sc, Scene, SecHead } from "@/components/site/ui";
+import { AgendaLink, ConFlecha, CropMarks, Hero as HeroHead, Jn, JsonLd, LinkArrow, Lvl, Mono, Nota, Sc, Scene, SecHead } from "@/components/site/ui";
 import { FOUNDERS, SITE_URL } from "@/content/sitio";
 import { RESENAS_PUBLICABLES, TESTIMONIOS } from "@/content/testimonios";
 import { dict, type Dict } from "@/i18n/dict";
@@ -142,7 +142,7 @@ function ArchCard({ a, t, locale }: P & { a: Dict["sitio"]["arch"][number] }) {
           return (
             <div
               key={l}
-              className="grid grid-cols-[104px_minmax(0,1fr)] gap-2 py-[7px]"
+              className="grid grid-cols-[132px_minmax(0,1fr)] gap-2 py-[7px]"
               style={{ borderTop: `var(--filete-fino) solid ${i === 0 ? "var(--color-saged)" : "var(--color-ink20)"}` }}
             >
               <dt className="wm text-saged" style={{ letterSpacing: "0.05em" }}>
@@ -221,8 +221,7 @@ function Book({ t, locale }: P) {
             <BookButtons t={t} />
           </div>
           <Link href={lh(locale, "/libro#metodo")} className="group flecha font-bold text-cuerpo inline-block mt-6 lg:mt-7">
-            <span className="lnk">{b.metodo}</span>
-            <Arrow />
+            <ConFlecha>{b.metodo}</ConFlecha>
           </Link>
         </div>
       </div>

@@ -11,6 +11,10 @@ export function metadataActualizaciones(locale: Locale): Metadata {
   return metaPagina("actualizaciones", locale, { title: t.titulo, description: t.descripcion });
 }
 
+/** Número y unidad en la misma línea («45 UIT», «25 %»): sin esto la unidad caía sola en la línea siguiente. */
+const pegar = (s: string) =>
+  s.replace(/(\d) (?=UIT\b|UF\b|UMA\b|SMMLV\b|SMLMV\b|%)/g, "$1\u00a0").replace(/(S\/|USD|MXN|COP|CLP|\$) (?=\d)/g, "$1\u00a0");
+
 export default function Actualizaciones({ locale }: { locale: Locale }) {
   const t = dict(locale);
   const a = t.actualizaciones;
@@ -59,10 +63,10 @@ export default function Actualizaciones({ locale }: { locale: Locale }) {
               <ul>
                 {c.valores.map((v) => (
                   <li key={v.nombre} className={`grid gap-x-6 gap-y-2 py-4 border-t border-ink3 first:border-t-0 ${COLS}`}>
-                    <span className="text-cuerpo font-bold leading-[1.35]">{v.nombre}</span>
+                    <span className="text-cuerpo font-bold leading-[1.35]">{pegar(v.nombre)}</span>
                     <span className="text-cuerpo">
                       <span className="wm text-ink2 lg:hidden block">{a.cols.v2026}</span>
-                      {v.v2026}
+                      {pegar(v.v2026)}
                     </span>
                     <span className="text-recuadro text-ink2 leading-[1.4]">
                       <span className="wm text-ink2 lg:hidden block">{a.cols.donde}</span>
@@ -101,8 +105,10 @@ export default function Actualizaciones({ locale }: { locale: Locale }) {
         </section>
       ))}
 
-      <section className="border-t border-ink bg-warm">
-        <div className="wrap py-10 lg:py-14 grid gap-3 max-w-[900px]">
+      {/* sobre papel claro: en papel cálido se fundía con el pie de página */}
+      <section className="border-t border-ink">
+        <div className="wrap py-10 lg:py-14">
+          <div className="grid gap-3 max-w-[900px]">
           <p className="text-cuerpo font-bold">{f(a.revision, { fecha: a.fecha })}</p>
           <Nota label={t.comun.nota}>{a.nota}</Nota>
           <p className="text-recuadro">
@@ -111,6 +117,7 @@ export default function Actualizaciones({ locale }: { locale: Locale }) {
               {a.verPlantillas}
             </Link>
           </p>
+          </div>
         </div>
       </section>
     </>

@@ -36,7 +36,7 @@ export default function DiagnosticoPagina({ locale }: { locale: Locale }) {
           <HeroHead id="diag-h" label={d.label.map((l) => f(l, { n: d.cuantas[N_PREGUNTAS - 1] }))} title={d.title} />
           <p className="lead mt-5 lg:mt-7">{d.lead}</p>
         </div>
-        <div className="rv lg:col-start-2 lg:row-start-1 lg:row-span-2">
+        <div className="rv lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-28">
           <Diagnostico locale={locale} td={textos(t)} canon={textos(canon)} fichas={fichas} r={d.resultado} c={t.comun} signal={t.sitio.signal} with={t.sitio.with} />
         </div>
         <div className="lg:col-start-1 lg:row-start-2">
@@ -54,7 +54,7 @@ export default function DiagnosticoPagina({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ol>
-          <Nota label={t.comun.nota} className="mt-5">
+          <Nota label={t.comun.nota} className="mt-10">
             {d.nota}
           </Nota>
         </div>

@@ -148,8 +148,9 @@ function Method({ t, locale }: P) {
               ocultar={m.ocultar}
               head={
                 <>
-                  <div className="wh2 text-figura">{r.n1}</div>
-                  <div className="text-recuadro text-ink2 mt-1">{r.n2}</div>
+                  {/* «Apertura y kit» y «Cierre y anexos» van en una línea; en las partes, la segunda línea es el nivel */}
+                  <div className="wh2 text-figura">{r.lv ? r.n1 : `${r.n1} ${r.n2}`}</div>
+                  {r.lv && <div className="text-recuadro text-ink2 mt-1">{r.n2}</div>}
                   {r.lv && (
                     <div className="mt-3">
                       <Lvl on={r.lv} label={f(m.trabaja, { niveles: r.lv.join(", ") })} />
@@ -161,7 +162,7 @@ function Method({ t, locale }: P) {
               {r.lv ? (
                 <ol>
                   {r.items.map(([c, t]) => (
-                    <li key={t} className="grid grid-cols-[44px_minmax(0,1fr)] lg:grid-cols-[44px_280px_minmax(0,1fr)] gap-x-0 lg:gap-x-6 gap-y-1.5 py-3.5 border-t border-ink20 first:border-t-0 first:pt-1">
+                    <li key={t} className="grid grid-cols-[44px_minmax(0,1fr)] lg:grid-cols-[44px_280px_minmax(0,1fr)] gap-x-0 lg:gap-x-6 gap-y-1.5 py-4 lg:py-5 border-t border-ink20 first:border-t-0 first:pt-1">
                       <span className="num text-h2">{c}</span>
                       <h3 className="ws text-h3">
                         <Sc text={t} />
@@ -215,10 +216,14 @@ function Samples({ t }: P) {
           title={m.title}
           sub={m.sub}
         />
-        <div className="rv-kids grid gap-8 lg:gap-x-10 lg:gap-y-12 md:grid-cols-2 mt-8 lg:mt-12">
+        {/* En celular, carrusel horizontal (una doble página por vez, se toca para verla en grande); desde 768 px, grilla de dos */}
+        <div className="rv-kids flex md:grid gap-4 md:gap-8 lg:gap-x-10 lg:gap-y-12 md:grid-cols-2 mt-8 lg:mt-12 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-5 px-5 md:mx-0 md:px-0 pb-2 md:pb-0">
           {SAMPLES.map((src, i) => (
-            <figure key={src} className="m-0">
-              <Image src={src} alt={t.libro.muestras[i]} width={1200} height={880} sizes="(min-width: 1440px) 636px, (min-width: 768px) 46vw, 100vw" className="block w-full h-auto outline outline-1 outline-ink20" />
+            <figure key={src} className="m-0 shrink-0 w-[86%] md:w-auto snap-start">
+              <a href={src} target="_blank" rel="noopener noreferrer" className="block">
+                <Image src={src} alt={t.libro.muestras[i]} width={1200} height={880} sizes="(min-width: 1440px) 636px, (min-width: 768px) 46vw, 86vw" className="block w-full h-auto outline outline-1 outline-ink20" />
+                <span className="sr-only">{t.comun.nuevaPestana}</span>
+              </a>
             </figure>
           ))}
         </div>

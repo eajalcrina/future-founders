@@ -19,22 +19,24 @@ function Row({ id, code, title, time, where, calc, locale, t }: { id: string; co
   return (
     <li>
       <Link href={lh(locale, `/workbook/${id}`)} className="group grid grid-cols-[80px_minmax(0,1fr)_auto] lg:grid-cols-[96px_minmax(0,1fr)_minmax(0,1fr)_110px] gap-x-4 gap-y-1 items-baseline py-4 border-t border-ink">
-        <span className="num text-h2">{code}</span>
+        {/* «Cierre» / «Closing» no cabe en la columna de números: va como rótulo */}
+        <span className={code.length > 4 ? "wm" : "num text-h2"}>{code}</span>
         <span className="text-cuerpo font-bold leading-[1.3]">
           <span className="lnk">
             <Sc text={title} />
           </span>
-          {calc && (
-            <span className="inline-block align-[-2px] ml-2" title={t.calcTitle}>
-              <Icon name="formula" size={16} />
-              <span className="sr-only">{t.calcSr}</span>
-            </span>
-          )}
         </span>
         <span className="hidden lg:block text-recuadro text-ink2">
           <Sc text={where} />
         </span>
-        <Mono tone="gris" as="span" className="text-right">
+        {/* el icono de calculadora va junto a la duración: pegado al título caía solo en otra línea en celular */}
+        <Mono tone="gris" as="span" className="text-right inline-flex items-center justify-end gap-2 whitespace-nowrap">
+          {calc && (
+            <span className="text-ink" title={t.calcTitle}>
+              <Icon name="formula" size={16} />
+              <span className="sr-only">{t.calcSr}</span>
+            </span>
+          )}
           {timeLabel(time)}
         </Mono>
       </Link>

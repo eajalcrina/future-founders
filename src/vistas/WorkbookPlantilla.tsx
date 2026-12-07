@@ -250,7 +250,7 @@ function TemplatePage({ p, t, locale }: P & { p: Plantilla }) {
       {p.id === "k1" && (
         <section id="calculadora" className="border-t border-ink" aria-label={w.calcK1}>
           <div className="wrap py-12 lg:py-[88px]">
-            <RunwayCalc nivel={2} locale={locale} t={t.runway} c={t.comun} />
+            <RunwayCalc nivel={2} conSiguiente={false} locale={locale} t={t.runway} c={t.comun} />
           </div>
         </section>
       )}

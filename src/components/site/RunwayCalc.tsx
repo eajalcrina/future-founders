@@ -12,7 +12,7 @@ type Ej = { key: "carmen" | "javier"; name: string; a: string; b: string; bio: s
 const MIN = 6;
 
 /** Calculadora K.1: runway = ahorro líquido ÷ costo de vida mensual, con el mínimo de 6 meses marcado. */
-export default function RunwayCalc({ nivel = 3, locale, t, c }: { nivel?: 2 | 3; locale: Locale; t: Dict["runway"]; c: Comun }) {
+export default function RunwayCalc({ nivel = 3, conSiguiente = true, locale, t, c }: { nivel?: 2 | 3; conSiguiente?: boolean; locale: Locale; t: Dict["runway"]; c: Comun }) {
   // Ejemplos del libro, con las cifras en el formato del idioma (61.600 en español; 61,600 en inglés).
   const EJ: Ej[] = useMemo(
     () =>
@@ -254,9 +254,12 @@ export default function RunwayCalc({ nivel = 3, locale, t, c }: { nivel?: 2 | 3;
         <Nota label={c.nota} className="mt-5 lg:mt-[22px]">
           {t.nota}
         </Nota>
-        <LinkArrow href={lh(locale, "/workbook/1-1")} className="mt-6 text-cuerpo">
-          {t.siguiente}
-        </LinkArrow>
+        {/* en la plantilla K.1 la página ya trae su propio «Siguiente» (K.2): aquí sobraría */}
+        {conSiguiente && (
+          <LinkArrow href={lh(locale, "/workbook/1-1")} className="mt-6 text-cuerpo">
+            {t.siguiente}
+          </LinkArrow>
+        )}
       </div>
     </div>
   );

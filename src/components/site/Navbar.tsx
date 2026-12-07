@@ -72,7 +72,12 @@ export default function Navbar({ locale, t, idioma }: { locale: Locale; t: Dict[
 
           <div className="hidden xl:flex gap-7 items-center">
             <SelectorIdioma locale={locale} t={idioma} />
-            <Link href={diag} className="text-recuadro font-semibold ul inline-flex items-center min-h-6" aria-current={pathname === diag ? "page" : undefined}>
+            {/* mismo trato que el menú: subrayado fijo solo cuando es la página activa */}
+            <Link
+              href={diag}
+              className={`text-recuadro py-1.5 ${pathname === diag ? "font-bold border-b-2 border-ink" : "font-semibold lnk"}`}
+              aria-current={pathname === diag ? "page" : undefined}
+            >
               {t.diagnostico}
             </Link>
             <Link href={kitHref} className="btn compact">

@@ -55,7 +55,7 @@ export default function EmailCta({ locale, button, t, c }: { locale: Locale; but
             if (state !== "sending") setState("idle");
           }}
           aria-invalid={state === "invalid"}
-          className="field sm:flex-1 min-w-0"
+          className="field sm:flex-1 sm:h-auto min-w-0"
         />
         <button type="submit" className="btn" disabled={state === "sending"}>
           {state === "sending" ? c.enviando : button}

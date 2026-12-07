@@ -24,7 +24,7 @@ export default function Kit({ locale }: { locale: Locale }) {
         <div className="wrap pt-10 pb-12 lg:pt-20 lg:pb-[104px] grid gap-10 min-[1400px]:gap-24 min-[1400px]:grid-cols-[minmax(0,1fr)_minmax(0,520px)] items-start">
           <div>
             <HeroHead id="kit-h" label={k.hero.label} title={k.hero.title} />
-            <dl className="rv-kids grid grid-cols-[1fr_auto_1fr] sm:grid-cols-3 gap-4 lg:gap-6 mt-8 lg:mt-11 max-w-[700px]">
+            <dl className="rv-kids grid grid-cols-3 gap-4 lg:gap-6 mt-8 lg:mt-11 max-w-[700px]">
               {k.hero.datos.map(([v, l]) => (
                 <div key={l} className="border-t border-ink pt-3 flex flex-col-reverse justify-end">
                   <dt className="text-recuadro mt-1.5 text-ink2">{l}</dt>
@@ -72,7 +72,7 @@ export default function Kit({ locale }: { locale: Locale }) {
                     </h3>
                     <p className="text-recuadro leading-[1.4] text-ink2 mt-1.5">{k.purpose}</p>
                   </div>
-                  <div className="col-start-2 lg:col-start-auto row-start-2 lg:row-start-auto">
+                  <div className="col-start-2 col-span-2 lg:col-span-1 lg:col-start-auto row-start-2 lg:row-start-auto">
                     <p className="wt">
                       <span className="lg:hidden">{t.kit.plantillas.terminas}</span>
                       <span className="sr-only hidden lg:inline">{t.kit.plantillas.terminasSr}</span>

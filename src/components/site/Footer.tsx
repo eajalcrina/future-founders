@@ -9,8 +9,8 @@ import { lh, type Locale } from "@/i18n/rutas";
 
 type L = { label: string; href: string; ext?: boolean };
 
-/** Enlaces del pie con objetivo táctil de al menos 24 px de alto (WCAG 2.2, 2.5.8). */
-const LNK = "lnk text-recuadro leading-[1.3] [overflow-wrap:anywhere] inline-flex items-center min-h-6";
+/** Enlaces del pie con objetivo táctil de 36 px en celular y 24 px en escritorio (WCAG 2.2, 2.5.8). */
+const LNK = "lnk text-recuadro leading-[1.3] [overflow-wrap:anywhere] inline-flex items-center min-h-9 lg:min-h-6";
 
 export default function Footer({ locale }: { locale: Locale }) {
   const t = dict(locale);
@@ -35,12 +35,12 @@ export default function Footer({ locale }: { locale: Locale }) {
             <p className="wt mt-4 lg:mt-5 max-w-[340px] text-ink2">{t.footer.lema}</p>
           </div>
           <div className="grid grid-cols-2 gap-8 lg:contents">
-            {cols.map((c, i) => (
-              <div key={c.title} className={i === cols.length - 1 ? "col-span-2 lg:col-span-1" : ""}>
+            {cols.map((c) => (
+              <div key={c.title}>
                 <h2 className="text-recuadro font-bold mb-3">{c.title}</h2>
                 <ul>
                   {c.links.map((l) => (
-                    <li key={l.label} className="mb-1.5">
+                    <li key={l.label} className="lg:mb-1.5">
                       {l.ext ? (
                         <a href={l.href} className={LNK} {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                           {l.label}
