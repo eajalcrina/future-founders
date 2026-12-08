@@ -9,29 +9,35 @@ import { dict } from "@/i18n/dict";
 import { ruta, type Locale } from "@/i18n/rutas";
 
 // Fuentes variables incluidas en el repo (src/app/fonts, licencia OFL): el build no depende de Google Fonts.
+// Instanciadas a los ejes que el sitio usa (fonttools varLib.instancer): Archivo 400–800 y ancho 70–100 %, la serif
+// 400–700 con tamaño óptico 16–24, su cursiva solo 400, la mono 400–700 y Caveat 600–700 solo con cifras y signos,
+// porque solo pinta números dentro de las ilustraciones. Si se usa un peso o un ancho fuera de esos rangos, el
+// navegador lo sintetiza: hay que volver a instanciar desde la fuente original.
 const archivo = localFont({
   variable: "--font-archivo",
-  src: [{ path: "./fonts/archivo-latin-wdth-normal.woff2", weight: "100 900", style: "normal" }],
-  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+  src: [{ path: "./fonts/archivo-latin-wght400-800-wdth70-100.woff2", weight: "400 800", style: "normal" }],
+  declarations: [{ prop: "font-stretch", value: "70% 100%" }],
   display: "swap",
 });
 const serif = localFont({
   variable: "--font-source-serif",
   src: [
-    { path: "./fonts/source-serif-4-latin-opsz-normal.woff2", weight: "200 900", style: "normal" },
-    { path: "./fonts/source-serif-4-latin-opsz-italic.woff2", weight: "200 900", style: "italic" },
+    { path: "./fonts/source-serif-4-latin-wght400-700-opsz16-24.woff2", weight: "400 700", style: "normal" },
+    { path: "./fonts/source-serif-4-latin-italic-400-opsz16-24.woff2", weight: "400", style: "italic" },
   ],
   display: "swap",
 });
 const mono = localFont({
   variable: "--font-jetbrains",
-  src: [{ path: "./fonts/jetbrains-mono-latin-wght-normal.woff2", weight: "100 800", style: "normal" }],
+  src: [{ path: "./fonts/jetbrains-mono-latin-wght400-700.woff2", weight: "400 700", style: "normal" }],
   display: "swap",
 });
+// Sin precarga: solo aparece en las ilustraciones, nunca en la primera pantalla.
 const hand = localFont({
   variable: "--font-caveat",
-  src: [{ path: "./fonts/caveat-latin-wght-normal.woff2", weight: "400 700", style: "normal" }],
+  src: [{ path: "./fonts/caveat-cifras-wght600-700.woff2", weight: "600 700", style: "normal" }],
   display: "swap",
+  preload: false,
 });
 
 export const FUENTES = `${archivo.variable} ${serif.variable} ${mono.variable} ${hand.variable}`;

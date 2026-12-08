@@ -18,7 +18,7 @@ export function metadataWorkbook(locale: Locale): Metadata {
 function Row({ id, code, title, time, where, calc, locale, t }: { id: string; code: string; title: string; time: string; where: string; calc: boolean; locale: Locale; t: Dict["workbook"]["indice"] }) {
   return (
     <li>
-      <Link href={lh(locale, `/workbook/${id}`)} className="group grid grid-cols-[80px_minmax(0,1fr)_auto] lg:grid-cols-[96px_minmax(0,1fr)_minmax(0,1fr)_110px] gap-x-4 gap-y-1 items-baseline py-4 border-t border-ink">
+      <Link href={lh(locale, `/workbook/${id}`)} prefetch={false} className="group grid grid-cols-[80px_minmax(0,1fr)_auto] lg:grid-cols-[96px_minmax(0,1fr)_minmax(0,1fr)_110px] gap-x-4 gap-y-1 items-baseline py-4 border-t border-ink">
         {/* «Cierre» / «Closing» no cabe en la columna de números: va como rótulo */}
         <span className={code.length > 4 ? "wm" : "num text-h2"}>{code}</span>
         <span className="text-cuerpo font-bold leading-[1.3]">
@@ -83,7 +83,7 @@ export default function WorkbookIndice({ locale }: { locale: Locale }) {
           <div key={num} className="mt-12 lg:mt-14">
             <div className="flex items-baseline justify-between gap-4">
               <h2 className="wh2 text-h2">{f(w.parte, { n: num, nombre: name })}</h2>
-              <Link href={lh(locale, `/workbook/parte-${num}`)} className="ul text-recuadro font-semibold whitespace-nowrap">
+              <Link href={lh(locale, `/workbook/parte-${num}`)} prefetch={false} className="ul text-recuadro font-semibold whitespace-nowrap">
                 {w.verParte}
                 <span className="sr-only">
                   {" "}

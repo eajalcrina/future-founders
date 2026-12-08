@@ -46,7 +46,7 @@ export default function Footer({ locale }: { locale: Locale }) {
                           {l.label}
                         </a>
                       ) : (
-                        <Link href={l.href} className={LNK}>
+                        <Link href={l.href} prefetch={false} className={LNK}>
                           {l.label}
                         </Link>
                       )}
@@ -63,11 +63,11 @@ export default function Footer({ locale }: { locale: Locale }) {
           </p>
           <div className="lg:row-span-2 flex flex-wrap items-center gap-x-6 gap-y-2 lg:justify-end">
             <p>
-              <Link className="lnk inline-flex items-center min-h-6" href={lh(locale, "/privacidad")}>
+              <Link className="lnk inline-flex items-center min-h-6" href={lh(locale, "/privacidad")} prefetch={false}>
                 {t.footer.privacidad}
               </Link>
               <span className="vr" aria-hidden="true" />
-              <Link className="lnk inline-flex items-center min-h-6" href={lh(locale, "/terminos")}>
+              <Link className="lnk inline-flex items-center min-h-6" href={lh(locale, "/terminos")} prefetch={false}>
                 {t.footer.terminos}
               </Link>
             </p>

@@ -821,3 +821,27 @@
     color: var(--color-paper);
   }
 }
+
+/* Parallax de las imágenes en duotono (Parallax.tsx): ±5 % mientras el marco cruza la pantalla, sin JavaScript. */
+/* La línea de tiempo va en el marco: el marco tiene overflow hidden y es contenedor de desplazamiento, así que
+   view() en la imagen mediría la imagen dentro del marco y no se movería. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .plx-marco {
+      view-timeline: --plx block;
+    }
+    .plx {
+      animation: plx linear both;
+      animation-timeline: --plx;
+      animation-range: cover;
+    }
+  }
+}
+@keyframes plx {
+  from {
+    transform: translateY(-5%);
+  }
+  to {
+    transform: translateY(5%);
+  }
+}
