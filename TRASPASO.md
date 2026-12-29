@@ -40,7 +40,7 @@ Fecha: 29-dic-2026. Sesión de origen: https://claude.ai/code/session_0138EnzVtc
 | Rama | Estado |
 |---|---|
 | `main` | Producción, d0d2b45. No se tocó. |
-| `claude/clever-edison-pcwxrr` | Rama de trabajo. 5 commits por delante de `main` (la auditoría y este traspaso). Lista para la revisión visual y el PR. |
+| `claude/clever-edison-pcwxrr` | Rama de trabajo. 6 commits por delante de `main` (la auditoría, un merge y este traspaso). Lista para la revisión visual y el PR. |
 | `claude/brave-carson-b71gdg` | No es de esta sesión. Último commit d5d1cce («Reglas al estado publicado, README real y retiro del PDF completo de public/»), sin fusionar en `main`. Revisar antes de borrarla. |
 
 ## Variables (solo nombres)
