@@ -11,6 +11,8 @@ Fecha: 29-dic-2026. Sesión de origen: https://claude.ai/code/session_0138EnzVtc
   - 7c59054 «Auditoría: rapidez»: fuentes instanciadas (de 447 KB a unos 195 KB), parallax en CSS (`view-timeline`) en lugar de framer-motion, y se quitaron framer-motion, lucide-react y react-hook-form.
 - Controles pasados sobre esa rama: `rendimiento.mjs` 34/34 (peso total 1042 a 1445 KB, antes 1543 a 1991), `tsc` limpio, eslint sin errores (1 aviso viejo del toolkit), `npm test` sin fallas. Celular, contraste y anclas pasaron antes del cambio de fuentes.
 
+El detalle completo de los cinco revisores está en `docs/auditoria-diciembre.md`.
+
 ## Pendientes, en orden
 
 1. **Revisión visual de las fuentes nuevas**: capturas de escritorio y celular de todas las rutas (es y en) con los scripts de QA del plugin `rediseno-web` (`capturas`, `hojas.py`, `celular`, `contraste`), comparando con producción. Ojo con Caveat en las cifras y con Archivo en anchos estrechos.
