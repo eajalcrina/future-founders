@@ -1,0 +1,3 @@
+# Lo generado se reconstruye con ./build.sh. Solo se guarda la comparación con el PDF oficial.
+salida/*
+!salida/comparacion-cap-01.pdf

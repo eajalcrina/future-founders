@@ -1,0 +1,212 @@
+/* Doble Agente, 2.ª edición. Hoja de estilos de la maqueta.
+   Reconstruida a partir del PDF oficial de la ronda R3 (15/11/2026).
+   Todas las medidas van en puntos (pt) porque así se midieron en el PDF:
+   página de 150 × 220 mm = 425,197 × 623,622 pt. */
+
+/* Fuentes estáticas generadas con herramientas/instancias-fuentes.py (las variables se incrustan como Type 3). */
+@font-face { font-family: "Archivo"; src: url("../fuentes/estaticas/Archivo-400-100.ttf") format("truetype"); font-weight: 400; font-stretch: 100%; }
+@font-face { font-family: "Archivo"; src: url("../fuentes/estaticas/Archivo-700-100.ttf") format("truetype"); font-weight: 700; font-stretch: 100%; }
+@font-face { font-family: "Archivo"; src: url("../fuentes/estaticas/Archivo-600-87.5.ttf") format("truetype"); font-weight: 600; font-stretch: 87.5%; }
+@font-face { font-family: "Archivo"; src: url("../fuentes/estaticas/Archivo-700-87.5.ttf") format("truetype"); font-weight: 700; font-stretch: 87.5%; }
+@font-face { font-family: "Archivo"; src: url("../fuentes/estaticas/Archivo-700-75.ttf") format("truetype"); font-weight: 700; font-stretch: 75%; }
+@font-face { font-family: "Archivo"; src: url("../fuentes/estaticas/Archivo-800-75.ttf") format("truetype"); font-weight: 800; font-stretch: 75%; }
+@font-face { font-family: "Archivo"; src: url("../fuentes/estaticas/Archivo-850-75.ttf") format("truetype"); font-weight: 850; font-stretch: 75%; }
+@font-face { font-family: "Source Serif 4"; src: url("../fuentes/estaticas/SourceSerif4-400-opsz10.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Source Serif 4"; src: url("../fuentes/estaticas/SourceSerif4-700-opsz10.ttf") format("truetype"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Source Serif 4"; src: url("../fuentes/estaticas/SourceSerif4-Italic-400-opsz10.ttf") format("truetype"); font-weight: 400; font-style: italic; }
+/* Tamaño óptico de la cursiva de comentarios (8,5 pt) y de la entradilla (11,34 pt). */
+@font-face { font-family: "Source Serif 4 Comentario"; src: url("../fuentes/estaticas/SourceSerif4-Italic-400-opsz8.5.ttf") format("truetype"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Source Serif 4 Entradilla"; src: url("../fuentes/estaticas/SourceSerif4-Italic-400-opsz11.34.ttf") format("truetype"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fuentes/JetBrainsMono-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Caveat"; src: url("../fuentes/estaticas/Caveat-400.ttf") format("truetype"); font-weight: 400; }
+
+:root {
+  --tinta: #0C0C0D;
+  --gris: #5E5E66;        /* cabezas, filetes finos, folios */
+  --gris-texto: #3D3D42;  /* entradillas, letra manuscrita */
+  --papel: #F6F6F4;
+  --panel: #E3EAE8;       /* caso, «Ya saliste», ejemplo resuelto */
+  --caja: #E6E4E0;        /* pestañas, «En este capítulo», lectura, fórmulas */
+  --magenta: #E6007E;
+  --petroleo: #2F5653;    /* bordes de plantillas y etiquetas del caso */
+  --filete-claro: #C7C7C6;
+  --reticula: #DFDFDD;
+
+  --ancho: 425.197pt;
+  --alto: 623.622pt;
+  --margen-int: 48.1pt;   /* margen del lomo */
+  --margen-ext: 40.4pt;   /* margen exterior (hasta el borde de la caja de texto) */
+  --caja-texto: 336.69pt;
+  --columna: 242.6pt;     /* columna de lectura, pegada al lomo (los fondos miden 241,91 pt; el texto llega a 242,3) */
+  --linea: 14.17pt;       /* interlineado del cuerpo (5 mm) */
+}
+
+@page { size: 150mm 220mm; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { text-wrap: pretty; background: #888; font-family: "Source Serif 4", serif; color: var(--tinta); -webkit-print-color-adjust: exact; print-color-adjust: exact; font-kerning: normal; }
+@media print { body { background: none; } }
+
+/* ---------- Página ---------- */
+.pagina { position: relative; width: var(--ancho); height: var(--alto); background: var(--papel); overflow: hidden; break-after: page; margin: 0 auto 20px; }
+@media print { .pagina { margin: 0; } }
+.pagina:last-child { break-after: auto; }
+/* Caja de texto: en recto el lomo está a la izquierda; en verso, a la derecha. */
+.pagina > .caja { position: absolute; top: 0; bottom: 0; }
+.recto > .caja { left: var(--margen-int); width: var(--caja-texto); }
+.verso > .caja { left: 39.61pt; width: var(--caja-texto); }
+.b { position: absolute; left: 0; }   /* bloque colocado: top en pt desde el borde superior de la página */
+.b.ancho { right: 0; }
+
+/* Columna de lectura pegada al lomo */
+.col { width: var(--columna); }
+.verso .col { margin-left: auto; }
+
+/* ---------- Cabeza, folio y pestañas (los agrega construir.mjs) ---------- */
+.cabeza { position: absolute; top: 21pt; left: 0; right: 0; height: 13.35pt; border-bottom: 0.71pt solid var(--gris); }
+.recto .cabeza { text-align: right; }
+.cabeza .etiqueta { display: block; color: var(--gris); }
+.folio { position: absolute; top: 593.7pt; font: 400 8.5pt/11.2pt "JetBrains Mono", monospace; color: var(--tinta); }
+.recto .folio { right: 0; }
+.verso .folio { left: 0; }
+
+.pestanas { position: absolute; top: 82.45pt; width: 27.59pt; }
+.recto .pestanas { left: 396.81pt; }
+.verso .pestanas { left: 0; }
+.pestana { position: relative; height: 65.07pt; margin-bottom: 4.25pt; width: 22.63pt; background: var(--caja); font: 400 7.08pt/9.35pt "JetBrains Mono", monospace; color: var(--gris); padding-top: 4.4pt; }
+.recto .pestana { margin-left: 4.96pt; padding-left: 2.4pt; width: 28.4pt; }
+.verso .pestana { text-align: right; padding-right: 1.7pt; }
+.pestana.activa { background: var(--tinta); color: var(--papel); width: 27.59pt; }
+.recto .pestana.activa { margin-left: 0; padding-left: 4.9pt; width: 33.4pt; }
+.verso .pestana.activa { padding-right: 4.3pt; }
+.pestana .vertical { position: absolute; top: 17pt; writing-mode: vertical-rl; font-size: 6.52pt; letter-spacing: 0.1em; text-transform: uppercase; }
+.recto .pestana .vertical { left: 4.6pt; }
+.verso .pestana .vertical { right: 3.5pt; }
+
+/* ---------- Etiquetas en monoespaciada ---------- */
+.etiqueta { font: 400 6.52pt/8.6pt "JetBrains Mono", monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tinta); }
+.etiqueta.gris { color: var(--gris); }
+.sep { display: inline-block; width: 0.71pt; height: 6.37pt; background: currentColor; margin: 0 5.2pt; vertical-align: -0.6pt; }
+.num { font: 400 7.08pt/9.35pt "JetBrains Mono", monospace; }
+
+/* ---------- Texto ---------- */
+.cuerpo p, p.cuerpo { font: 400 10pt/var(--linea) "Source Serif 4", serif; margin: 0; text-indent: 10pt; }
+.cuerpo p.sin-sangria, .cuerpo h3 + p, .cuerpo .rotulo + p, .cuerpo p:first-child { text-indent: 0; }
+.cuerpo p.continua { text-indent: 0; }
+.cuerpo b, .cuerpo strong { font-weight: 700; }
+.sigla { font-variant-caps: all-small-caps; letter-spacing: 0.04em; }
+.sans .sigla, .sigla.sans { font-variant-caps: normal; font-size: 0.78em; text-transform: uppercase; }
+sup.nota { font: 400 6.52pt "JetBrains Mono", monospace; vertical-align: 3.2pt; line-height: 0; margin-left: 0.5pt; }
+
+.sans { font-family: "Archivo", sans-serif; font-weight: 400; font-size: 8.5pt; line-height: 11.7pt; font-stretch: 100%; }
+.sans b { font-weight: 700; }
+
+/* Titulares: Archivo 800 condensada (75 %). Subtítulos: 600 a 700 semicondensada (87,5 %). */
+h2.titulo-seccion { font: 800 16.3pt/18pt "Archivo", sans-serif; font-stretch: 75%; margin: 0; }
+h3.subtitulo { font: 600 11pt/13pt "Archivo", sans-serif; font-stretch: 87.5%; margin: 0 0 4pt; }
+
+/* ---------- Apertura de capítulo ---------- */
+.apertura .kicker { position: absolute; top: 45.8pt; left: 0; }
+.apertura .foto { position: absolute; top: 64.06pt; left: 0; width: var(--caja-texto); height: 160.56pt; overflow: hidden; }
+.apertura .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.apertura .foto .marca { position: absolute; left: 139.61pt; top: 109.17pt; width: 5.11pt; height: 5.11pt; background: var(--magenta); }
+.apertura h1 { position: absolute; top: 240.17pt; left: 0; margin: 0; font: 800 31.2pt/29pt "Archivo", sans-serif; font-stretch: 75%; text-transform: uppercase; letter-spacing: -0.02em; word-spacing: 0.17em; }
+.apertura .numero { position: absolute; right: -1pt; top: 230.2pt; font: 850 93.5pt/1 "Archivo", sans-serif; font-stretch: 75%; color: var(--gris); }
+.apertura .entradilla { position: absolute; top: 326.6pt; left: 0; width: 290pt; margin: 0; font: italic 400 11.34pt/16.3pt "Source Serif 4 Entradilla", serif; color: var(--gris-texto); }
+.apertura .en-este { position: absolute; top: 385.18pt; left: 0; right: 0; height: 108.23pt; background: var(--caja); border-top: 2.12pt solid var(--tinta); padding: 8.6pt 11.4pt 0; }
+.en-este .cols { display: grid; grid-template-columns: repeat(3, 109.2pt); margin-top: 7.1pt; }
+.en-este .cols .num { display: block; margin-bottom: 4.6pt; }
+.en-este .cols p { margin: 0; width: 98pt; }
+.linea-workbook { display: flex; align-items: center; height: 20.52pt; border-top: 0.71pt solid var(--tinta); border-bottom: 0.71pt solid var(--tinta); }
+.apertura .linea-workbook { position: absolute; top: 501.89pt; left: 0; right: 0; }
+.linea-workbook .icono { margin: 0 6.2pt 0 1.6pt; }
+.linea-workbook .etiqueta { font-size: 6.8pt; }
+.linea-workbook .sep { margin: 0 6.4pt; background: var(--tinta); }
+.apertura .lo-lleva { position: absolute; top: 529.9pt; left: 0; }
+.lo-lleva .etiqueta { color: var(--gris); margin-right: 4.6pt; }
+
+/* ---------- Iconos ---------- */
+.icono { display: inline-block; width: 8.02pt; height: 8.02pt; vertical-align: -1pt; flex: none; }
+.icono svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* ---------- El caso ---------- */
+.panel-caso { position: absolute; left: 0; width: var(--ancho); background: var(--panel); }
+.caso .ilustracion { position: absolute; left: 39.61pt; top: 0.4pt; width: 379.13pt; height: 219.27pt; }
+.caso .ilustracion img { display: block; width: 100%; height: 100%; }
+.caso .nota-manuscrita { position: absolute; font: 400 11.1pt/1 "Caveat", cursive; color: var(--gris-texto); transform: rotate(-4.3deg); transform-origin: left top; white-space: nowrap; }
+.caso .fila-caso { position: absolute; top: 183.6pt; left: 0; right: 0; display: flex; justify-content: space-between; color: var(--petroleo); }
+.caso .fila-caso .etiqueta { color: var(--petroleo); }
+.caso .fila-caso b { color: var(--tinta); font-weight: 400; }
+.cuadro { display: inline-block; width: 4.24pt; height: 4.24pt; background: var(--petroleo); margin: 0 4.6pt 0 0; vertical-align: 0; }
+h2.titulo-caso { font: 800 19.1pt/20.6pt "Archivo", sans-serif; font-stretch: 75%; letter-spacing: 0.002em; margin: 0 0 6.6pt; }
+
+/* ---------- La idea ---------- */
+.idea { border-top: 2.12pt solid var(--tinta); padding-top: 4.8pt; }
+.idea p.frase { font: 700 12pt/16.4pt "Archivo", sans-serif; font-stretch: 87.5%; letter-spacing: -0.004em; margin: 6.6pt 0 0; }
+
+/* ---------- Tablas del marco ---------- */
+table.marco { width: 100%; border-collapse: collapse; }
+table.marco th { text-align: left; font-weight: 400; padding: 1.9pt 0 1.95pt; border-top: 0.71pt solid var(--tinta); border-bottom: 0.71pt solid var(--tinta); }
+table.marco td { vertical-align: top; padding: 3.75pt 6pt 3.98pt 0; border-bottom: 0.71pt solid var(--gris); }
+table.marco tr:last-child td { border-bottom-color: var(--tinta); }
+
+.recuadro { background: var(--caja); padding: 8.2pt 8.5pt 8.4pt; }
+.recuadro .rotulo { display: flex; align-items: center; gap: 6.2pt; margin-bottom: 6.6pt; }
+.formulas p { font: 400 7.08pt/9.35pt "JetBrains Mono", monospace; margin: 0; padding: 3.47pt 0; border-bottom: 0.71pt solid var(--filete-claro); }
+.formulas p:last-child { border-bottom: 0; padding-bottom: 0; }
+.formulas .sigla { font-variant-caps: normal; font-size: 0.94em; }
+
+.notas { border-top: 0.71pt solid var(--tinta); padding-top: 5.9pt; display: grid; grid-template-columns: 14.2pt 1fr; }
+.notas .num-nota { font: 400 6.52pt/11.7pt "JetBrains Mono", monospace; }
+
+/* ---------- Gráfico ---------- */
+.grafico h2 { font: 800 14.17pt/16.3pt "Archivo", sans-serif; font-stretch: 75%; letter-spacing: 0.012em; margin: 6.9pt 0 3.6pt; }
+.grafico .bajada { color: var(--gris-texto); }
+.grafico svg text { font-family: "JetBrains Mono", monospace; }
+.kpis { display: grid; grid-template-columns: 102.56pt 102.56pt 102.56pt; column-gap: 9.9pt; margin-top: 31pt; }
+.kpis > div { border-top: 2.12pt solid var(--tinta); padding-top: 4pt; }
+.kpis > div.meta { border-top-color: var(--magenta); }
+.kpis .cifra { font: 700 19.85pt/22pt "Archivo", sans-serif; font-stretch: 75%; letter-spacing: -0.02em; margin: 2.8pt 0 1.4pt; white-space: nowrap; }
+.kpis .cifra .usd { font-size: 14.7pt; letter-spacing: 0; }
+.fuente { border-top: 0.71pt solid var(--tinta); margin-top: 15.5pt; padding-top: 5.6pt; width: 328.2pt; }
+.fuente { color: var(--gris); }
+.fuente .etiqueta { font: 700 6.6pt/1 "Archivo", sans-serif; font-stretch: 87.5%; color: var(--tinta); letter-spacing: 0.14em; margin: 0 6.5pt 0 4.4pt; }
+
+/* ---------- Ya saliste ---------- */
+.ya-saliste { background: var(--panel); box-shadow: 0 0 0 0 var(--panel); }
+
+/* ---------- Errores ---------- */
+.errores { display: grid; grid-template-columns: 161.27pt 161.27pt; column-gap: 14.15pt; }
+.errores > div { border-top: 0.71pt solid var(--tinta); padding: 5.3pt 0 0 15.8pt; position: relative; }
+.errores .num { position: absolute; left: 0; top: 5.3pt; }
+
+/* ---------- Plantilla (ejemplo resuelto) ---------- */
+.plantilla { background: var(--panel); padding: 6.5pt 8.5pt 8.5pt; }
+.plantilla table { width: 100%; border-collapse: collapse; border: 0.71pt solid var(--petroleo); font-family: "Archivo", sans-serif; }
+.plantilla td { border-top: 0.71pt solid var(--petroleo); padding: 0; vertical-align: middle; }
+.plantilla td.concepto { padding: 2.9pt 4pt 2.9pt 21.4pt; position: relative; width: 175.4pt; font-size: 8.5pt; line-height: 11.4pt; font-weight: 700; }
+.plantilla td.valor { background: var(--papel); border-left: 0.71pt solid var(--tinta); padding: 0 0 0 8.5pt; font: 400 13.47pt/16pt "Caveat", cursive; color: var(--gris-texto); }
+.plantilla tr.grupo td { border-top: 0.71pt solid var(--tinta); padding: 1.6pt 0 1.4pt 8.6pt; font: 400 6.52pt/7.6pt "JetBrains Mono", monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gris); font-weight: 400; }
+.plantilla tr.grupo td.valor { background: var(--papel); padding: 0; }
+.plantilla .letra { position: absolute; left: 5.3pt; top: 3.4pt; width: 11.32pt; height: 11.32pt; background: var(--tinta); color: var(--papel); font: 400 6.52pt/11.32pt "JetBrains Mono", monospace; text-align: center; }
+.plantilla .formula { font: 400 6.52pt "JetBrains Mono", monospace; color: var(--gris); font-weight: 400; margin-left: 4pt; letter-spacing: 0.02em; }
+.plantilla .comentario { display: block; font: italic 400 8.5pt/10.2pt "Source Serif 4 Comentario", serif; color: var(--gris-texto); margin-top: 0.5pt; }
+.plantilla td.meta-valor { color: var(--magenta); }
+.plantilla .circulo { display: inline-block; border: 1.6pt solid var(--gris-texto); border-radius: 50%; padding: 0 22pt 2pt 4pt; margin-left: -5pt; }
+
+/* ---------- Cierre del capítulo ---------- */
+.sabras { background: var(--caja); padding: 7.2pt 8.5pt 8.4pt; }
+.tres-col { display: grid; grid-template-columns: 99.73pt 100.44pt 99.73pt; column-gap: 9.9pt; }
+.tres-col > div { border-top: 0.71pt solid var(--tinta); padding: 5.6pt 0 0 15.1pt; position: relative; }
+.tres-col .num { position: absolute; left: 0; top: 5.6pt; }
+.acciones { background: var(--tinta); color: var(--papel); padding: 8.1pt 8.5pt 0; margin-top: 9.9pt; height: 259.59pt; }
+.acciones .etiqueta { color: var(--papel); }
+.acciones .tres-col > div { border-top-color: var(--gris); padding-left: 14.9pt; padding-top: 6.1pt; }
+.acciones .tres-col .grande { position: absolute; left: 0; top: 2.4pt; font: 800 15.6pt/1 "Archivo", sans-serif; font-stretch: 75%; }
+.acciones .pie-acciones { position: absolute; top: 159.15pt; left: 8.5pt; right: 8.5pt; border-top: 0.71pt solid var(--papel); display: grid; grid-template-columns: 62.8pt 1fr 90pt; column-gap: 12.4pt; padding-top: 11.8pt; }
+.qr { width: 59.42pt; height: 59.42pt; background: var(--papel); padding: 5.09pt; margin-left: 2.83pt; margin-top: -0.8pt; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.url { font: 400 6.52pt/8.6pt "JetBrains Mono", monospace; letter-spacing: 0.02em; }
+/* Corte de líneas: la maqueta usa text-wrap: pretty. Un párrafo con class="corte-simple" usa el corte simple, como en el original. */
+.corte-simple { text-wrap: wrap; }
+.sabras .num { color: var(--tinta); }

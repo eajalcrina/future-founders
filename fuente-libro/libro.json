@@ -1,0 +1,19 @@
+{
+  "titulo": "Doble Agente, 2.ª edición",
+  "autores": "Eddie Ajalcriña y Lorenzo Ortiz",
+  "pdf_oficial": "../entregables/doble-agente-libro-con-portada.pdf",
+  "desfase_pdf_oficial": 1,
+  "pestanas": ["AP", "01", "02", "03", "04", "05", "AN"],
+  "partes": {
+    "AP": "Apertura",
+    "01": "Diagnóstico",
+    "02": "Mercado",
+    "03": "Oferta",
+    "04": "Primeros clientes",
+    "05": "Transición",
+    "AN": "Cierre y anexos"
+  },
+  "capitulos": [
+    { "id": "01", "archivo": "capitulos/01-el-riesgo-que-no-se-ve.html", "numero": 1, "titulo": "El riesgo que no se ve", "parte": "01", "paginas": [33, 42] }
+  ]
+}
